@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App user with a unique nickname.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "nickname": { "type": "string", "description": "Unique display name" },
+        "email": { "type": "string", "description": "User email" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nickname", "email"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "An anonymous story shared by a user.",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string", "description": "The story text" },
+        "authorNickname": { "type": "string", "description": "Nickname of the author" },
+        "authorUid": { "type": "string", "description": "UID of the author" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["content", "authorNickname", "authorUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{uid}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "stories/{storyId}": {
+      "schema": "Story",
+      "description": "Shared stories"
+    }
+  }
+}

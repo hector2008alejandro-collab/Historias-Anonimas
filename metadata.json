@@ -1,0 +1,5 @@
+{
+  "name": "Historias Anónimas",
+  "description": "Una plataforma para compartir historias anónimas identificadas por nicknames, con autenticación de Google.",
+  "requestFramePermissions": []
+}
